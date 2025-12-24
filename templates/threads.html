@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<style>
+body {
+  background: linear-gradient(135deg, #edf2fb, #e6f4f1);
+  font-family: Arial, sans-serif;
+  padding: 40px;
+}
+.container {
+  max-width: 800px;
+  margin: auto;
+}
+.panel {
+  background: rgba(255,255,255,0.97);
+  padding: 24px;
+  border-radius: 20px;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.18);
+}
+.thread {
+  padding: 14px;
+  margin: 12px 0;
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 1px solid #dde3ef;
+}
+.thread a {
+  font-weight: bold;
+  color: #1d72c2;
+  text-decoration: none;
+  font-size: 15px;
+}
+.thread a:hover {
+  text-decoration: underline;
+}
+.small {
+  font-size: 12px;
+  color: #555;
+}
+.badge {
+  display:inline-block;
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:11px;
+  background:#e4f0ff;
+  margin-left:6px;
+}
+.create-btn {
+  display:block;
+  padding: 12px;
+  background: linear-gradient(135deg, #4ba3a6, #6f8edb);
+  color:white;
+  text-align:center;
+  border-radius:999px;
+  margin-top:18px;
+  text-decoration:none;
+  font-weight:bold;
+}
+.subtitle {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 12px;
+}
+</style>
+</head>
+<body dir="{{ 'rtl' if lang=='ar' else 'ltr' }}">
+
+<div class="container">
+  <div class="panel">
+    <h1>{{ texts.threads_title }}</h1>
+    <div class="subtitle">
+      This is not a clinic. But you don't have to be alone here.
+    </div>
+
+    {% if threads %}
+      {% for t in threads %}
+      <div class="thread">
+        <a href="{{ url_for('join_thread', tid=t.id) }}">{{ t.title }}</a>
+        <span class="badge">{{ texts.threads_creator }}: {{ t.creator_country }}</span>
+        <br>
+        <span class="small">
+          {{ texts.threads_limit }}: {{ t.members|length }}/{{ t.limit }}
+          {% if t.password %} 🔒 {% else %} 🔓 {% endif %}
+          <br>
+          {% if t.messages %}
+            {{ texts.threads_last }}: {{ minutes_ago(t.messages[-1].time) }}
+          {% else %}
+            {{ texts.threads_none }}
+          {% endif %}
+        </span>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p>No threads yet</p>
+    {% endif %}
+
+    <a class="create-btn" href="{{ url_for('create_thread') }}">＋ {{ texts.create_title }}</a>
+  </div>
+</div>
+
+</body>
+</html>

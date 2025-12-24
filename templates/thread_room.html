@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<style>
+body {
+  background: radial-gradient(circle at top, #f6efe8 0, #e5f1ff 45%, #dde7f5 100%);
+  font-family: Arial, sans-serif;
+  padding: 40px;
+}
+.container {
+  max-width: 820px;
+  margin: auto;
+  background: rgba(255,255,255,0.97);
+  padding: 26px;
+  border-radius: 22px;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+}
+.msg {
+  background:#f8fafc;
+  border:1px solid #dde3ef;
+  padding:12px;
+  border-radius:10px;
+  margin-bottom:10px;
+}
+.msg-header {
+  font-size: 13px;
+  color:#555;
+}
+.msg-text {
+  margin-top:4px;
+}
+textarea {
+  width:100%;
+  min-height:80px;
+  padding:10px;
+  border-radius:10px;
+  border:1px solid #ccd3e0;
+  box-sizing:border-box;
+}
+button {
+  padding:11px 16px;
+  border-radius:999px;
+  border:none;
+  cursor:pointer;
+  font-weight:bold;
+}
+.send-btn {
+  width:100%;
+  background:linear-gradient(135deg,#4ba3a6,#6f8edb);
+  color:white;
+  margin-top:10px;
+}
+.hello-btn {
+  background:#f5f0ff;
+  color:#6b5ed8;
+  margin-bottom:14px;
+  border:1px solid #d3c7ff;
+}
+.meta {
+  font-size:12px;
+  color:#666;
+  margin-bottom:12px;
+}
+.back-link {
+  color:#4b8edb;
+  text-decoration:none;
+  font-size:13px;
+}
+</style>
+</head>
+<body dir="{{ 'rtl' if lang=='ar' else 'ltr' }}">
+
+<div class="container">
+  <h2>{{ thread.title }}</h2>
+  <div class="meta">
+    {{ texts.threads_limit }}: {{ thread.members|length }}/{{ thread.limit }}
+  </div>
+
+  <h3>{{ texts.room_messages }}</h3>
+
+  {% if thread.messages %}
+    {% for m in thread.messages %}
+      <div class="msg">
+        <div class="msg-header">
+          <b>{{ m.author }}</b>（{{ m.country }}）
+          ・ <span style="color:#777;">{{ minutes_ago(m.time) }}</span>
+        </div>
+        <div class="msg-text">
+          {{ m.text }}
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>{{ texts.room_none }}</p>
+  {% endif %}
+
+  <!-- Helloボタン -->
+  <form method="post" action="{{ url_for('hello', tid=thread.id) }}">
+    <button type="submit" class="hello-btn">{{ texts.hello_button }}</button>
+  </form>
+
+  <h3 style="margin-top:16px;">{{ texts.room_send }}</h3>
+  <form method="post" action="{{ url_for('room', tid=thread.id) }}">
+    <textarea name="message" required></textarea>
+    <button type="submit" class="send-btn">{{ texts.room_send }}</button>
+  </form>
+
+  <p style="margin-top:16px;">
+    <a class="back-link" href="{{ url_for('thread_list') }}">← Back to threads</a>
+  </p>
+</div>
+
+</body>
+</html>
